@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b5a">
+<title>Integración con Moodle • Comunicación y Lenguaje</title>
+<style>
+:root{--cream:#fbf7ee;--paper:#fffdf8;--blue:#244b5a;--blue-ink:#183642;--orange:#db6015;--yellow:#f7be00;--red:#993921;--line:#ded5c8;--muted:#52646a;--radius:1.1rem;color:var(--blue-ink);background:var(--cream);font:100%/1.57 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:0}
+a{color:var(--blue);text-underline-offset:.19em}
+p,ul,ol,blockquote{margin:0 0 1em}
+li+li{margin-top:.35em}
+h1,h2,h3,h4{line-height:1.15;margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.039em}
+h3,h4{letter-spacing:-.015em}
+p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
+img{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.58rem .82rem;border-radius:.45rem;border:1px solid var(--blue);background:var(--blue);color:white;text-decoration:none;font-size:.9rem;font-weight:750;line-height:1.25;cursor:pointer}
+button:hover,.button:hover{background:var(--blue-ink)}
+button.secondary,.button.secondary{background:transparent;color:var(--blue)}
+button.secondary:hover,.button.secondary:hover{background:#e8efec}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.skip{position:absolute;top:-100px;left:1rem;z-index:10;padding:.65rem;background:white}
+.skip:focus{top:.6rem}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.topinner{min-height:4.45rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding-block:.55rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--blue-ink);font-weight:800;line-height:1.1}
+.brand img{width:1.95rem;height:2.5rem;object-fit:contain}
+.brand small{display:block;font-size:.75rem;font-weight:550;color:var(--muted);margin-top:.2rem}
+.course-label{font-size:.78rem;font-weight:700;color:var(--blue);text-align:right}
+.hero{color:white;background:var(--blue-ink);border-bottom:.38rem solid var(--orange)}
+.hero-inner{padding-block:clamp(2.4rem,5.6vw,4.8rem);display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:clamp(1.8rem,6vw,5rem);align-items:center}
+.eyebrow{color:var(--red);text-transform:uppercase;font-size:.77rem;font-weight:850;letter-spacing:.13em;line-height:1.35;margin-bottom:.75rem}
+.hero .eyebrow{color:#ffce55}
+.hero h1{font-size:clamp(2.3rem,6vw,4.75rem);text-wrap:balance;max-width:14ch;margin-bottom:.35em}
+.hero .intro{color:#e4eeed;font-size:clamp(1rem,2.1vw,1.18rem);max-width:45ch}
+.hero-panel{min-width:0;border:1px solid #719298;background:#244b5a;border-radius:var(--radius);padding:clamp(1.05rem,3vw,1.75rem);box-shadow:.4rem .4rem 0 #101f28}
+.hero-panel .small{color:#ffe181;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}
+.hero-panel strong{display:block;font:clamp(1.35rem,3vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.5rem 0 .85rem}
+.hero-panel p{color:#eef4f3;font-size:.93rem}
+.hero-panel .button{background:var(--yellow);border-color:var(--yellow);color:var(--blue-ink)}
+.hero-panel .button:hover{background:#ffcf3b}
+.hero-note{border-left:.2rem solid var(--yellow);padding-left:.72rem}
+.band{padding-block:clamp(1.75rem,4.6vw,3.3rem)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:1.35rem}
+.section-head h2{font-size:clamp(1.85rem,4vw,3.15rem)}
+.section-head p{color:var(--muted);font-size:.9rem}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;display:flex;flex-direction:column;min-width:0;box-shadow:0 .2rem 0 #eee4d4}
+.lesson-card .num{color:var(--red);font-size:.82rem;font-weight:800;margin:0 0 .7rem}
+.lesson-card h3{font:1.57rem/1.08 Georgia,serif;letter-spacing:-.03em;margin-bottom:.65rem}
+.lesson-card p{font-size:.95rem;color:var(--muted)}
+.lesson-card .button{align-self:flex-start;margin-top:auto}
+.outline{border-top:1px solid var(--line)}
+.outline .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.pathbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem;padding-block:.82rem}
+.pathbar a,.pathbar .disabled{padding:.36rem .56rem;border:1px solid var(--line);border-radius:.35rem;color:var(--blue);font-weight:750;background:var(--paper);font-size:.87rem;line-height:1.25;text-decoration:none}
+.pathbar a:hover{border-color:var(--blue);text-decoration:underline}
+.pathbar .disabled{background:transparent;color:#58666a;border-style:dashed}
+.path-top{border-bottom:1px solid var(--line)}
+.path-bottom{border-top:1px solid var(--line);padding:1.1rem 0 1.8rem}
+.jumps{display:flex;flex-wrap:wrap;gap:.48rem;align-content:start}
+.course-nav{border-bottom:1px solid var(--line);background:#f2eadc;padding:.85rem 0}
+.jumps a{text-decoration:none;border:1px solid #d5c7b2;border-radius:999px;padding:.35rem .63rem;font-size:.84rem;color:var(--blue-ink);background:var(--paper);font-weight:720}
+.jumps a:hover{text-decoration:underline;border-color:var(--blue)}
+.lesson-stack{width:min(100% - 2.5rem,61.5rem);margin-inline:auto;padding-block:1.7rem 2.1rem;display:grid;gap:1.05rem}
+.block{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:clamp(1.1rem,4vw,2.2rem);min-width:0;scroll-margin-top:1rem}
+.block:target{border-color:var(--orange)}
+.block h2{font-size:clamp(1.52rem,3.8vw,2.45rem);margin:0 0 1rem;overflow-wrap:anywhere}
+.block h3{font-size:1.15rem;margin:1.24rem 0 .55rem}
+.strap{color:var(--muted);font-size:.95rem;max-width:65ch}
+.lesson-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem;margin-block:.7rem}
+.lesson-tools>*{min-width:0}
+details{border:1px solid var(--line);border-radius:.62rem;padding:.62rem .77rem;background:#fffaf0;margin:.5rem 0}
+details[open]{background:white}
+summary{cursor:pointer;color:var(--blue);font-weight:730}
+details>p:first-of-type,details>.detail-inner{margin-top:.55rem}
+.stepper{display:grid;gap:.5rem;margin:.75rem 0}
+.stepper details{margin:0;border-left:.26rem solid var(--orange)}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-block:.75rem}
+.map details{border-top:.19rem solid var(--orange);margin:0}
+.callout,.reading{border-radius:.68rem;margin-block:1rem;padding:1rem 1.08rem;background:#f2f1e7;border-left:.24rem solid var(--yellow)}
+.reading{background:#e9f1ee;border-left-color:var(--blue)}
+.reading h3{margin-top:0}
+.reading blockquote{margin-block:.7rem;padding-left:.85rem;border-left:.18rem solid #88a6a6}
+.reading blockquote:last-child{margin-bottom:0}
+.modality{font-size:.92rem;color:var(--red);font-weight:760}
+.quiz,.matrix{margin-top:.76rem;border:1px solid #cee1db;background:#f3f8f6;border-radius:.65rem;padding:clamp(.65rem,3vw,1rem)}
+fieldset{min-inline-size:0;border:0;padding:0;margin:0 0 .75rem}
+legend{font-weight:800;margin:0 0 .4rem;padding:0}
+.choice{display:flex;align-items:baseline;gap:.48rem;padding:.24rem .08rem;cursor:pointer}
+.choice input{accent-color:var(--blue);flex:none}
+.feedback{font-weight:690;color:var(--blue);margin:.6rem 0 0}
+.feedback:empty{display:none}
+select,textarea,input[type=url]{border:1px solid #a6aea9;border-radius:.4rem;background:white;color:var(--blue-ink);padding:.5rem .65rem;width:100%;min-width:0}
+textarea{resize:vertical;min-height:8rem;margin:.35rem 0 .55rem}
+.draft{margin-top:1rem}
+.draft label{display:block;font-weight:770}
+.draft-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.state{font-size:.86rem;color:var(--muted)}
+audio{display:block;width:100%;max-width:28rem;min-width:0;margin:.42rem 0}
+.audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.audio-box{border:1px solid #cbdad5;border-radius:.65rem;padding:.65rem;min-width:0}
+.audio-box p{font-size:.9rem}
+.scoring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:.65rem 0 .9rem}
+.scoring li+li{margin:0}
+.scoring li{border:1px solid #dfd3c4;background:#fcf6e9;border-radius:.5rem;padding:.62rem;font-size:.91rem}
+.scoring strong{display:block;color:var(--red);margin-bottom:.15rem}
+.matrix-row{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:.65rem;margin-bottom:.65rem}
+.matrix-row label{font-size:.94rem}
+.instruction{border-top:1px solid var(--line);padding-top:.8rem;color:var(--muted);font-size:.91rem}
+.foot{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 1.5rem;font-size:.8rem}
+.teacher-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.teacher-table th,.teacher-table td{border:1px solid var(--line);text-align:left;padding:.68rem;vertical-align:top;overflow-wrap:anywhere}
+.teacher-table th{background:var(--blue);color:white}
+.teacher-table th:first-child{width:20%}
+.teacher-table th:nth-child(2){width:45%}
+.teacher-table ul{padding-left:1.15rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.55rem 0;padding:.55rem;background:#f0eee9;border-radius:.35rem;font-size:.79rem}
+.generated-url{display:block;overflow-wrap:anywhere;font-size:.84rem}
+.base-form{display:grid;gap:.45rem;margin:1rem 0 1.25rem}
+.base-form label{font-weight:800}
+.base-form button{justify-self:start}
+summary small{display:block;color:var(--muted);font-weight:500}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr;gap:1.15rem}
+  .hero-panel{max-width:35rem}
+  .card-grid{grid-template-columns:1fr}
+  .teacher-table,.teacher-table tbody,.teacher-table tr,.teacher-table td{display:block;width:100%}
+  .teacher-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .teacher-table tr{border:1px solid var(--line);margin:.6rem 0}
+  .teacher-table td{border:0;border-bottom:1px solid var(--line)}
+  .teacher-table td:before{content:attr(data-label);display:block;font-weight:800;color:var(--red);font-size:.81rem;margin-bottom:.3rem}
+  .teacher-table td:last-child{border-bottom:0}
+}
+@media(max-width:450px){
+  .wrap,.lesson-stack{width:calc(100% - 1.25rem)}
+  .topinner{min-height:3.8rem}
+  .brand img{height:2.1rem;width:1.55rem}
+  .course-label{max-width:8ch;font-size:.74rem}
+  .outline .units,.scoring,.lesson-tools,.map,.audio-grid,.matrix-row{grid-template-columns:1fr}
+  .pathbar{justify-content:flex-start}
+  .pathbar a,.pathbar .disabled{font-size:.77rem;padding:.4rem}
+  .hero h1{font-size:2.3rem}
+}
+@media print{.top,.pathbar,.course-nav,.draft-tools,.foot,button{display:none}.hero{background:white;color:black;border-bottom:1px solid #999}.hero .intro,.hero .eyebrow{color:black}.hero-panel{display:none}.hero-inner{display:block}.wrap,.lesson-stack{width:100%}.block{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap topinner">
+<a class="brand" href="index.html"><img src="data:image/webp;base64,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" alt=""><span>Colegio EducaGuate Virtual<small>Comunicación y Lenguaje</small></span></a>
+<span class="course-label">Tercero Básico</span>
+</div></header>
+<main class="lesson-stack" id="contenido">
+<section class="block"><p class="eyebrow">Guía docente · Tercero Básico</p><h1>Integración con Moodle</h1>
+<p>Publica juntos los archivos HTML del curso en GitHub Pages. En Moodle, agrega un recurso <strong>URL</strong>, pega la URL del índice o la de una lección y elige <strong>Incrustar</strong> en Apariencia si tu sitio ofrece esa opción. La navegación de las lecciones se mantiene dentro del visor.</p>
+<ol><li>En el repositorio, abre <strong>Settings → Pages</strong> y elige la rama y carpeta donde subiste los archivos. Normalmente será <code>main</code> y <code>/(root)</code>.</li><li>Cuando Pages muestre la dirección publicada, introdúcela aquí para generar los enlaces. Moodle ajusta la altura de su propio visor. El iframe opcional de la tabla usa una altura basada en la ventana y permite desplazamiento vertical.</li><li>Debajo del recurso URL de cada lección, crea las tres actividades de la tabla. En el Foro, habilita la calificación del foro completo por un máximo de 1 punto, según la configuración disponible.</li></ol>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Publicación desde una rama en GitHub Pages</a> · <a href="https://docs.moodle.org/405/en/admin/setting/modsettingurl">Opciones de visualización de Moodle</a></p></section>
+<section class="block" aria-labelledby="tabla"><h2 id="tabla">URLs, iframes y actividades</h2>
+<p>La tabla usa la dirección prevista para este curso. Puedes actualizarla si cambia el repositorio.</p>
+<form class="base-form" data-base-form><label for="pages-url">URL base de GitHub Pages</label><input type="url" id="pages-url" value="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/" required><button type="submit">Actualizar tabla</button><span role="status" class="state"></span></form>
+<table class="teacher-table"><thead><tr><th scope="col">Página</th><th scope="col">URL e iframe opcional</th><th scope="col">Actividades calificadas</th></tr></thead><tbody><tr data-page="index.html" data-title="Índice del curso"><td data-label="Página"><strong>Índice del curso</strong><br>index.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/index.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/index.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/index.html&quot; title=&quot;Índice del curso&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle">Índice del curso · recurso URL.</td></tr><tr data-page="leccion-01.html" data-title="Lección 1 • Lo que las palabras hacen"><td data-label="Página"><strong>Lección 1 • Lo que las palabras hacen</strong><br>leccion-01.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-01.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-01.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-01.html&quot; title=&quot;Lección 1 • Lo que las palabras hacen&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>Mapa visual de voces del colegio</li></ul></td></tr><tr data-page="leccion-02.html" data-title="Lección 2 • Una voz, muchos modos de hablar"><td data-label="Página"><strong>Lección 2 • Una voz, muchos modos de hablar</strong><br>leccion-02.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-02.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-02.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-02.html&quot; title=&quot;Lección 2 • Una voz, muchos modos de hablar&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>El mismo mensaje, dos públicos</li></ul></td></tr><tr data-page="leccion-03.html" data-title="Lección 3 • Escucha, selecciona y sintetiza"><td data-label="Página"><strong>Lección 3 • Escucha, selecciona y sintetiza</strong><br>leccion-03.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-03.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-03.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-03.html&quot; title=&quot;Lección 3 • Escucha, selecciona y sintetiza&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>Bitácora de una charla científica</li></ul></td></tr><tr data-page="leccion-04.html" data-title="Lección 4 • Diseña un discurso que llegue"><td data-label="Página"><strong>Lección 4 • Diseña un discurso que llegue</strong><br>leccion-04.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-04.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-04.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-04.html&quot; title=&quot;Lección 4 • Diseña un discurso que llegue&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>Guion visual de una asamblea</li></ul></td></tr><tr data-page="leccion-05.html" data-title="Lección 5 • Cuenta una historia sin perder el hilo"><td data-label="Página"><strong>Lección 5 • Cuenta una historia sin perder el hilo</strong><br>leccion-05.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-05.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-05.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-05.html&quot; title=&quot;Lección 5 • Cuenta una historia sin perder el hilo&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>Noventa segundos para explicar una idea</li></ul></td></tr><tr data-page="leccion-06.html" data-title="Lección 6 • Pon el argumento a prueba"><td data-label="Página"><strong>Lección 6 • Pon el argumento a prueba</strong><br>leccion-06.html</td>
+<td data-label="URL e iframe"><a class="generated-url" href="https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-06.html" data-url>https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-06.html</a><pre><code>&lt;iframe src=&quot;https://poregelt-ops.github.io/comunicacion-y-lenguaje-3ro-basico/leccion-06.html&quot; title=&quot;Lección 6 • Pon el argumento a prueba&quot; loading=&quot;lazy&quot; style=&quot;display:block;width:100%;height:80vh;min-height:360px;border:0;&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" class="secondary">Copiar iframe</button><span role="status" class="state"></span></td>
+<td data-label="Actividades de Moodle"><ul><li>Tarea · Práctica guiada <strong>(1 pto.)</strong></li><li>Foro · Foro de discusión <strong>(1 pto.)</strong></li><li>Tarea · Proyecto final <strong>(2 ptos.)</strong><br>Dos anuncios bajo la lupa</li></ul></td></tr></tbody></table></section>
+<section class="block"><h2>Punteo y entrega</h2>
+<p>El diseño usa 4 puntos por lección (1 de práctica, 1 de foro y 2 de proyecto). La dosificación adjunta indica 0 puntos diagnósticos en la semana 1 y una tarea de 10 puntos en cada una de las semanas 2 a 6. Registra las actividades según el esquema que adopte el colegio antes de combinar los puntajes.</p>
+<p>La guía web ofrece retroalimentación y un borrador que el estudiante puede copiar o descargar. Las entregas, la participación del foro y la calificación se registran en Moodle.</p>
+<p><a href="index.html">Abrir el índice del curso</a></p></section>
+</main>
+<footer class="foot"><div class="wrap">Colegio EducaGuate Virtual · Comunicación y Lenguaje · Tercero Básico</div></footer>
+<script>
+function announce(form, message) {
+  form.querySelector("[role=status]").textContent = message;
+}
+
+document.querySelectorAll("form[data-check]").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const chosen = form.querySelector("input:checked");
+    if (!chosen) {
+      announce(form, "Selecciona una respuesta y vuelve a comprobar.");
+      return;
+    }
+    announce(form, chosen.dataset.response);
+  });
+});
+
+document.querySelectorAll("form[data-matrix]").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const fields = [...form.querySelectorAll("select")];
+    if (fields.some(field => !field.value)) {
+      announce(form, "Completa las tres filas antes de comparar.");
+      return;
+    }
+    const result = fields.map((field, i) => {
+      const correct = field.value === field.dataset.correct;
+      return `Fila ${i + 1}. ${correct ? "Correcta." : field.dataset.hint}`;
+    });
+    announce(form, result.join(" "));
+  });
+});
+
+async function copyText(text) {
+  if (!navigator.clipboard) return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+document.querySelectorAll("[data-draft]").forEach(draft => {
+  const field = draft.querySelector("textarea");
+  const feedback = draft.querySelector("[role=status]");
+  draft.querySelector("[data-copy]").addEventListener("click", async () => {
+    if (!field.value.trim()) {
+      feedback.textContent = "Escribe tu borrador primero.";
+      field.focus();
+      return;
+    }
+    if (await copyText(field.value)) {
+      feedback.textContent = "Borrador copiado.";
+    } else {
+      field.focus();
+      field.select();
+      feedback.textContent = "Texto seleccionado. Usa la opción Copiar de tu dispositivo.";
+    }
+  });
+  draft.querySelector("[data-export]").addEventListener("click", () => {
+    if (!field.value.trim()) {
+      feedback.textContent = "Escribe tu borrador primero.";
+      field.focus();
+      return;
+    }
+    const objectUrl = URL.createObjectURL(new Blob([field.value], {type: "text/plain;charset=utf-8"}));
+    const link = Object.assign(document.createElement("a"), {href: objectUrl, download: draft.dataset.draft});
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    feedback.textContent = "Se solicitó la descarga del borrador.";
+  });
+});
+
+const baseForm = document.querySelector("[data-base-form]");
+if (baseForm) {
+  const rows = [...document.querySelectorAll("[data-page]")];
+  const update = base => rows.forEach(row => {
+    const url = new URL(row.dataset.page, base).href;
+    const link = row.querySelector("[data-url]");
+    link.href = url;
+    link.textContent = url;
+    row.querySelector("code").textContent =
+      `<iframe src="${url}" title="${row.dataset.title}" loading="lazy" style="display:block;width:100%;height:80vh;min-height:360px;border:0;"></iframe>`;
+  });
+  baseForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const field = baseForm.querySelector("input");
+    try {
+      const url = new URL(field.value.trim());
+      if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || /\.(html?|php)$/i.test(url.pathname)) throw Error();
+      url.pathname = url.pathname.replace(/\/*$/, "/");
+      field.value = url.href;
+      update(url);
+      announce(baseForm, "URLs e iframes actualizados con la dirección indicada.");
+    } catch {
+      announce(baseForm, "Ingresa una URL HTTPS de carpeta, sin parámetros ni nombre de archivo.");
+      field.focus();
+    }
+  });
+  baseForm.querySelector("input").addEventListener("invalid", () => announce(baseForm, "Ingresa la dirección completa, empezando por https://."));
+  rows.forEach(row => {
+    row.querySelector("button").addEventListener("click", async () => {
+      const code = row.querySelector("code");
+      const message = row.querySelector("[role=status]");
+      if (await copyText(code.textContent)) {
+        message.textContent = "Iframe copiado.";
+      } else {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        message.textContent = "Código seleccionado. Usa la opción Copiar de tu dispositivo.";
+      }
+    });
+  });
+}
+
+</script>
+</body></html>
